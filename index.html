@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #334155;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+        
+        input, select {
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.15s ease-in-out;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: #dc2626;
+        }
+        
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .healthy {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .risk {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❤️ Heart Risk Assessor</h1>
+        <p class="subtitle">AI-powered clinical parameter evaluation</p>
+        
+        <form id="predictForm">
+            <div class="grid">
+                <div class="field">
+                    <label>Age</label>
+                    <input type="number" id="f0" value="50" required>
+                </div>
+                <div class="field">
+                    <label>Sex</label>
+                    <select id="f1">
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Chest Pain Type (0-3)</label>
+                    <select id="f2">
+                        <option value="0">Typical Angina (0)</option>
+                        <option value="1">Atypical Angina (1)</option>
+                        <option value="2">Non-anginal (2)</option>
+                        <option value="3">Asymptomatic (3)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Resting BP (mm Hg)</label>
+                    <input type="number" id="f3" value="120" required>
+                </div>
+                <div class="field">
+                    <label>Cholesterol (mg/dl)</label>
+                    <input type="number" id="f4" value="200" required>
+                </div>
+                <div class="field">
+                    <label>Fasting Blood Sugar > 120</label>
+                    <select id="f5">
+                        <option value="0">False</option>
+                        <option value="1">True</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Resting ECG Results</label>
+                    <select id="f6">
+                        <option value="0">Normal (0)</option>
+                        <option value="1">ST-T Wave Abnormality (1)</option>
+                        <option value="2">Left ventricular hypertrophy (2)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Max Heart Rate</label>
+                    <input type="number" id="f7" value="150" required>
+                </div>
+                <div class="field">
+                    <label>Exercise Induced Angina</label>
+                    <select id="f8">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>ST Depression</label>
+                    <input type="number" step="0.1" id="f9" value="1.0" required>
+                </div>
+                <div class="field">
+                    <label>Slope of ST Segment</label>
+                    <select id="f10">
+                        <option value="0">Upsloping (0)</option>
+                        <option value="1">Flat (1)</option>
+                        <option value="2">Downsloping (2)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Major Vessels (0-4)</label>
+                    <select id="f11">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Thalassemia</label>
+                    <select id="f12">
+                        <option value="0">Null (0)</option>
+                        <option value="1">Normal (1)</option>
+                        <option value="2">Fixed Defect (2)</option>
+                        <option value="3">Reversable Defect (3)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="button" onclick="predict()">Calculate Risk Profile</button>
+        </form>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Logistic Regression Model parameters learned directly from dataset
+        const MEANS = [54.366336633663366, 0.6831683168316832, 0.966996699669967, 131.62376237623764, 246.26402640264027, 0.1485148514851485, 0.528052805280528, 149.64686468646866, 0.32673267326732675, 1.0396039603960396, 1.3993399339933994, 0.7293729372937293, 2.3135313531353137];
+        const STDS = [9.067101638577872, 0.46524119304834577, 1.0303480250839463, 17.509178065734393, 51.74515101045713, 0.3556096038825341, 0.5249911240963214, 22.86733258188924, 0.46901858543869346, 1.1591574732421364, 0.6152084301256652, 1.0209175011165652, 0.6112653149988237];
+        const WEIGHTS = [-0.04718262082731475, -0.8154599398897936, 0.8848413238619913, -0.3392866541385994, -0.23718246038627522, 0.012638257073618837, 0.244827703459107, 0.5266697165612506, -0.4603913633769074, -0.6264284504072938, 0.35620427854912634, -0.7884503718497029, -0.5502532040603596];
+        const BIAS = 0.11716779860990038;
+
+        function predict() {
+            let z = BIAS;
+            for (let i = 0; i < 13; i++) {
+                let val = parseFloat(document.getElementById(`f${i}`).value);
+                
+                // Normalize feature
+                let normVal = STDS[i] > 0 ? (val - MEANS[i]) / STDS[i] : 0;
+                
+                // Add to dot product
+                z += normVal * WEIGHTS[i];
+            }
+            
+            // Sigmoid probability output
+            let prob = 1 / (1 + Math.exp(-z));
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.style.display = 'block';
+            if (prob >= 0.5) {
+                resultDiv.className = 'risk';
+                resultDiv.innerHTML = `⚠️ High Risk of Heart Disease Predicted <br><span style="font-size:0.9em; font-weight:normal">Model Confidence: ${(prob * 100).toFixed(1)}%</span>`;
+            } else {
+                resultDiv.className = 'healthy';
+                resultDiv.innerHTML = `✅ Low Risk (Healthy) Predicted <br><span style="font-size:0.9em; font-weight:normal">Model Confidence: ${((1 - prob) * 100).toFixed(1)}%</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
